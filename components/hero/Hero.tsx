@@ -7,7 +7,7 @@ import HeroCard from "./HeroCard";
 
 export default function Hero() {
   return (
-    <div className="relative w-full overflow-hidden min-h-[600px]">
+    <div className="relative w-full overflow-hidden lg:min-h-[600px]">
       <HeroCanvas />
       <HeroContent />
       <HeroCard />

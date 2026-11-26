@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import { FarmerBenefit } from "./farmerData";
 
 interface FarmerCardProps {
@@ -42,34 +41,14 @@ function getBenefitIcon(id: string) {
 }
 
 export default function FarmerCard({ benefit, delayIndex, onSelectBenefit }: FarmerCardProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -80px 0px" }
-    );
-
-    if (cardRef.current) observer.observe(cardRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div
-      ref={cardRef}
+      data-reveal
       style={{
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         transitionDelay: `${delayIndex * 120}ms`
       }}
-      className={`bg-white rounded-3xl border border-slate-200/90 p-8 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-700 flex flex-col justify-between space-y-6 transform ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"
-      }`}
+      className={`bg-white rounded-3xl border border-slate-200/90 p-8 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-700 flex flex-col justify-between space-y-6 transform`}
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between">

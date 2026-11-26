@@ -5,7 +5,7 @@ import { stepsData } from "./howItWorksData";
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="w-full py-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-16">
+    <section id="how-it-works" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto space-y-8 sm:space-y-12 lg:space-y-16">
       {/* Keyframes for smooth infinite badge floating */}
       <style>{`
         @keyframes badgeFloat {
@@ -30,12 +30,12 @@ export default function HowItWorks() {
           How It <span className="text-[#2563EB]">Works</span>
         </h2>
         <p className="mt-4 text-base text-slate-600 max-w-xl leading-relaxed">
-          Get started with AI-powered farm management in four simple steps.
+          A preview of the planned workflow, from recording an observation to following up with a veterinarian.
         </p>
       </div>
 
       {/* Grid Steps */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 relative">
         {stepsData.map((item) => (
           <div
             key={item.step}
@@ -55,16 +55,15 @@ export default function HowItWorks() {
             </p>
 
             {/* Step Image Preview */}
-            {item.image && (
               <div className="relative w-full h-36 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 mt-auto">
-                <Image
+                {item.image && <Image
                   src={item.image}
                   alt={item.title}
                   fill
                   className="object-cover object-center"
-                />
+                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                />}
               </div>
-            )}
           </div>
         ))}
       </div>

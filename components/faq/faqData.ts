@@ -8,26 +8,26 @@ export const faqList: FaqItem[] = [
   {
     id: "hardware",
     question: "Do I need to buy extra hardware or ear tags?",
-    answer: "No extra hardware is required. VetMate is 100% software-based. You can log symptoms, analyze photos, track herd records, and receive AI diagnostics using your smartphone or computer.",
+    answer: "You can use text chat in a browser. The planned photo and record tools are designed around everyday phones and computers.",
   },
   {
     id: "accuracy",
     question: "How accurate is the AI image diagnostics?",
-    answer: "Our clinical AI models achieve over 98% accuracy in identifying early symptoms and pathology patterns, cross-referencing your herd's health history with established veterinary standards.",
+    answer: "Image diagnostics are planned. VetMate has no validated diagnostic accuracy figure. Speak with a veterinarian about an animal that is unwell.",
   },
   {
     id: "vet-sharing",
     question: "Can I share my farm records directly with my veterinarian?",
-    answer: "Yes! You can instantly export treatment logs, generate health summary reports, or grant direct read-only access to your preferred vet clinic.",
+    answer: "Record sharing and exports are planned. A shared veterinary record is not available yet.",
   },
   {
     id: "offline",
     question: "What if I have poor internet connectivity on my farm?",
-    answer: "VetMate features offline-first data logging. You can scan images and enter records without cell service, and everything will automatically sync as soon as you reconnect to internet.",
+    answer: "The current assistant needs an internet connection. Offline entry and later syncing are roadmap features.",
   },
   {
     id: "security",
     question: "Is my farm and livestock data kept private?",
-    answer: "Absolutely. All health records and production statistics are fully encrypted with end-to-end security. Your data is strictly yours and will never be shared without your explicit consent.",
+    answer: "Animal record storage and sharing controls are planned. Text entered in the current assistant is sent to Google for processing.",
   },
 ];

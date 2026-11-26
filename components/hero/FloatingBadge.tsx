@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+
 
 interface FloatingBadgeProps {
   text?: string;
@@ -11,14 +11,7 @@ export default function FloatingBadge({
   text = "AI-Powered Veterinary Intelligence",
 }: FloatingBadgeProps) {
   return (
-    <motion.div
-      animate={{ y: [0, -7, 0] }}
-      transition={{
-        duration: 5,
-        repeat: Infinity,
-        ease: [0.4, 0, 0.2, 1], // Smooth, organic floating sine curve
-      }}
-      className="group mb-6 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-blue-200/80 bg-blue-50/50 px-4 py-1.5 text-xs sm:text-sm font-medium text-blue-700 shadow-sm backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-blue-400 hover:bg-blue-100/80 hover:shadow-md hover:shadow-blue-500/10 transform-gpu"
+    <div data-loop className="hero-badge group mb-6 inline-flex items-center gap-2.5 rounded-full border border-blue-200/80 bg-blue-50/50 px-4 py-1.5 text-xs sm:text-sm font-medium text-blue-700 shadow-sm backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-blue-400 hover:bg-blue-100/80 hover:shadow-md hover:shadow-blue-500/10 transform-gpu"
     >
       {/* Sparkle Icon Logo */}
       <svg
@@ -30,6 +23,6 @@ export default function FloatingBadge({
       </svg>
 
       <span className="tracking-tight">{text}</span>
-    </motion.div>
+    </div>
   );
 }

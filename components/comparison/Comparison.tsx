@@ -2,7 +2,7 @@
 
 export default function Comparison() {
   return (
-    <section id="comparison" className="w-full py-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-16">
+    <section id="comparison" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto space-y-8 sm:space-y-12 lg:space-y-16">
       {/* Keyframes for smooth infinite badge floating */}
       <style>{`
         @keyframes badgeFloat {
@@ -27,7 +27,7 @@ export default function Comparison() {
           <span className="text-[#2563EB]">Intelligence</span> that understands the herd.
         </h2>
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed pt-1 max-w-2xl">
-          Generic tools record data points; VetMate&apos;s AI reasons over health history, symptoms, and environmental context to support your daily care decisions.
+          Our roadmap connects farm observations with the records a keeper chooses to share.
         </p>
       </div>
 
@@ -94,7 +94,7 @@ export default function Comparison() {
           </div>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Integrated with your farm&apos;s history and veterinary standards to provide immediate health insights and first-aid guidance.
+            Our planned workflows would bring these observations together for a veterinary review.
           </p>
 
           <hr className="border-blue-100" />
@@ -104,19 +104,19 @@ export default function Comparison() {
               <span className="w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm">
                 ✓
               </span>
-              Analyzes visual and voice data
+              Photo and audio journals
             </li>
             <li className="flex items-center gap-3 text-slate-800 text-sm sm:text-base font-semibold">
               <span className="w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm">
                 ✓
               </span>
-              Detects early health anomalies
+              Changes over time
             </li>
             <li className="flex items-center gap-3 text-slate-800 text-sm sm:text-base font-semibold">
               <span className="w-5 h-5 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-sm">
                 ✓
               </span>
-              Syncs with veterinary clinics
+              Clinic record sharing
             </li>
           </ul>
         </div>

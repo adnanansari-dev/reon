@@ -10,7 +10,7 @@ interface InsightsPreviewProps {
 export default function InsightsPreview({ current }: InsightsPreviewProps) {
   return (
     <div className="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden relative min-h-[300px] sm:min-h-[380px] flex items-center justify-center">
-      {current.mediaType === "video" ? (
+      {current.mediaSrc && (current.mediaType === "video" ? (
         <video
           src={current.mediaSrc}
           autoPlay
@@ -29,7 +29,7 @@ export default function InsightsPreview({ current }: InsightsPreviewProps) {
             unoptimized
           />
         </div>
-      )}
+      ))}
     </div>
   );
 }

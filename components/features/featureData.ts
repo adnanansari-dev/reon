@@ -4,7 +4,7 @@ export interface FeatureSection {
   title: string;
   description: string;
   tagColor: string;
-  image: string;
+  image?: string;
   popupDetails: {
     overview: string;
     highlights: string[];
@@ -18,108 +18,108 @@ export const featureSections: FeatureSection[] = [
     id: "ai-health",
     tag: "AI DIAGNOSTICS",
     title: "AI Health Analysis",
-    description: "Detect health issues before they become serious. Advanced machine learning algorithms analyze vital signs and early indicators to keep your herd healthy.",
+    description: "A planned photo journal would help keepers record visible changes and discuss them with a veterinarian.",
     tagColor: "text-blue-600 bg-blue-50 border-blue-200",
-    image: "/image/ai-health.png", // Points to public/image/ai-health.png
+
     popupDetails: {
-      overview: "Our proprietary AI models monitor thermal imaging, movement patterns, and feeding behavior to detect early pathology up to 48 hours before physical symptoms manifest.",
+      overview: "Keep dated observations alongside animal photos for a veterinary review.",
       highlights: [
         "Continuous automated health scoring",
         "Early fever & respiratory illness detection",
         "Integration with wearable livestock sensors"
       ],
-      statLabel: "Early Detection Rate",
-      statValue: "98.4%"
+      statLabel: "Development status",
+      statValue: "Planned"
     }
   },
   {
     id: "smart-dashboard",
     tag: "CENTRAL MANAGEMENT",
     title: "Smart Farm Dashboard",
-    description: "Monitor every animal, alert, and farm metric in one place. Get a single source of truth for your entire livestock operations.",
+    description: "A planned dashboard would bring animal profiles and farm records into one place.",
     tagColor: "text-indigo-600 bg-indigo-50 border-indigo-200",
-    image: "/rec/smart-dashboard.png", // Points to public/rec/smart-dashboard.png
+
     popupDetails: {
-      overview: "Consolidate all animal records, herd health histories, and environmental sensor readings into a unified, customizable command center.",
+      overview: "Bring animal histories, herd counts and follow-up tasks into one workspace.",
       highlights: [
         "Real-time herd counts & group filtering",
         "Customizable alert threshold settings",
         "Exportable compliance & veterinary logs"
       ],
-      statLabel: "Time Saved / Day",
-      statValue: "2.5 hrs"
+      statLabel: "Development status",
+      statValue: "Planned"
     }
   },
   {
     id: "live-monitoring",
     tag: "REAL-TIME TELEMETRY",
     title: "Live Health Monitoring",
-    description: "Track vital health data and receive instant alerts. Immediate notifications enable rapid response before critical conditions develop.",
+    description: "Planned alerts would help keepers follow up on changes they record.",
     tagColor: "text-emerald-600 bg-emerald-50 border-emerald-200",
-    image: "/image/live-monitoring.png", // Points to public/image/
+
     popupDetails: {
-      overview: "Stream live telemetry directly to your phone or desktop. Set automated triggers so farm staff are instantly notified of emergency events.",
+      overview: "Choose which changes need attention and who should receive a reminder.",
       highlights: [
         "Instant SMS & Push Notifications",
         "24/7 continuous vital sign tracking",
         "Multi-user staff dispatch queue"
       ],
-      statLabel: "Response Speed",
-      statValue: "< 2 mins"
+      statLabel: "Development status",
+      statValue: "Planned"
     }
   },
   {
     id: "vaccination-treatment",
     tag: "SCHEDULE MANAGEMENT",
     title: "Vaccination & Treatment",
-    description: "Never miss a vaccine or medication schedule again. Digital logs and automated tracking ensure complete clinical compliance.",
+    description: "A planned calendar would organise vaccination dates and vet-directed follow-ups.",
     tagColor: "text-amber-600 bg-amber-50 border-amber-200",
-    image: "/rec/vaccination.png", // Points to public/rec/
+
     popupDetails: {
-      overview: "Automate complex dosing calendars, withdrawal period tracking, and veterinarian treatment plans across thousands of individual animals.",
+      overview: "Keep a record of treatments prescribed by a veterinarian and schedule the next review.",
       highlights: [
-        "Automated dosage calculation based on weight",
+        "Vet-directed treatment notes",
         "Withdrawal period safety countdowns",
         "Direct vet record sync and sign-offs"
       ],
-      statLabel: "Compliance Score",
-      statValue: "100%"
+      statLabel: "Development status",
+      statValue: "Planned"
     }
   },
   {
     id: "farm-analytics",
     tag: "PRODUCTIVITY INSIGHTS",
     title: "Farm Performance Analytics",
-    description: "Measure productivity, growth, and overall herd performance. Benchmark your metrics against regional data to optimize operational yield.",
+    description: "Planned charts would help keepers compare growth and production over time.",
     tagColor: "text-purple-600 bg-purple-50 border-purple-200",
-    image: "/image/farm-analytics.png", // Points to public/image/
+
     popupDetails: {
-      overview: "Transform daily operational data into actionable profitability strategies. Compare feed-conversion ratios and growth trends effortlessly.",
+      overview: "Compare records from different dates to understand changes on the farm.",
       highlights: [
         "Weight gain trajectory projection",
         "Regional health and yield benchmarking",
         "Feed efficiency optimization charts"
       ],
-      statLabel: "Average Yield Growth",
-      statValue: "+18%"
+      statLabel: "Development status",
+      statValue: "Planned"
     }
   },
   {
     id: "disease-prediction",
     tag: "PREDICTIVE INTELLIGENCE",
     title: "AI Disease Prediction",
-    description: "Predict potential outbreaks using AI and historical farm data. Proactive risk forecasting helps safeguard your animals from widespread risk.",
+    description: "A research goal is to help keepers recognise patterns worth discussing with their vet.",
     tagColor: "text-rose-600 bg-rose-50 border-rose-200",
-    image: "/rec/disease-prediction.png", // Points to public/rec/
+
     popupDetails: {
-      overview: "Analyze hyper-local weather shifts, regional outbreak reports, and historical herd records to forecast contagion risks before they spread.",
+      overview: "Explore how past observations and regional reports could support a conversation with a veterinarian.",
       highlights: [
         "Outbreak risk heatmaps",
         "Biosecurity quarantine protocol generator",
         "Automated veterinary alert sharing"
       ],
-      statLabel: "Outbreak Reduction",
-      statValue: "85%"
+      statLabel: "Development status",
+      statValue: "Planned"
     }
   }
 ];

@@ -1,14 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import { featureList } from "./data";
 
 export default function FeatureMarquee() {
+  const [paused, setPaused] = useState(false);
   return (
-    <div className="relative w-full overflow-hidden py-8 bg-slate-50 border-y border-slate-200/50">
+    <div data-loop data-paused={paused} className="relative w-full overflow-hidden py-8 bg-slate-50 border-y border-slate-200/50">
       {/* Side gradient overlays for a smooth fade effect */}
       <div className="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
 
-      {/* Main scrolling wrapper */}
-      <div className="flex overflow-hidden select-none group">
+      <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}
+        className="relative z-20 mx-4 mb-2 min-h-11 rounded-xl px-3 text-sm font-semibold text-[#0F3D5E] motion-reduce:hidden">
+        Pause scrolling
+      </button>
+
+      <div className="marquee-viewport flex overflow-hidden select-none group">
         {/* Track 1 */}
         <div className="flex shrink-0 items-center gap-4 pr-4 animate-marquee group-hover:[animation-play-state:paused]">
           {featureList.map((item, index) => (
@@ -20,10 +28,10 @@ export default function FeatureMarquee() {
                 {item.icon}
               </div>
               <div className="text-left">
-                <h4 className="text-sm font-semibold text-slate-900 tracking-tight leading-tight">
+                <p className="text-sm font-semibold text-slate-900 tracking-tight leading-tight">
                   {item.title}
-                </h4>
-                <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                </p>
+                <p className="text-xs text-slate-500 font-medium mt-0.5">
                   {item.subtitle}
                 </p>
               </div>
@@ -45,10 +53,10 @@ export default function FeatureMarquee() {
                 {item.icon}
               </div>
               <div className="text-left">
-                <h4 className="text-sm font-semibold text-slate-900 tracking-tight leading-tight">
+                <p className="text-sm font-semibold text-slate-900 tracking-tight leading-tight">
                   {item.title}
-                </h4>
-                <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+                </p>
+                <p className="text-xs text-slate-500 font-medium mt-0.5">
                   {item.subtitle}
                 </p>
               </div>

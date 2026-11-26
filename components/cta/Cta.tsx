@@ -24,7 +24,7 @@ export default function Cta() {
           </h2>
 
           <p className="text-slate-700 text-base sm:text-lg font-medium max-w-xl mx-auto leading-relaxed">
-            Centralize your health records and vaccination schedules within a single, secure platform designed for the field.
+            Start with the text assistant while we develop farm records and vaccination schedules.
           </p>
         </div>
 

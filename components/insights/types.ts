@@ -7,7 +7,7 @@ export interface InsightTab {
   title: string;
   description: string;
   mediaType: "image" | "video";
-  mediaSrc: string; // Points to /images/... or /rec/...
+  mediaSrc?: string; // Points to /images/... or /rec/...
   statLabel: string;
   statValue: string;
 }

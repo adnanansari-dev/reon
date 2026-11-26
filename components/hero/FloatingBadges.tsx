@@ -1,11 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
 
 const features = [
   {
-    title: "Secure & Reliable",
-    subtitle: "Enterprise-grade security",
+    title: "Farm Records",
+    subtitle: "Planned record tools",
     badgeBg: "bg-blue-100/80 text-blue-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -14,8 +13,8 @@ const features = [
     ),
   },
   {
-    title: "Data-Driven Insights",
-    subtitle: "AI that learns and improves",
+    title: "Text Assistant",
+    subtitle: "Ask farm-care questions",
     badgeBg: "bg-emerald-100/80 text-emerald-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -37,16 +36,15 @@ const features = [
 
 export default function FloatingBadges() {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+    <div
+
+          style={{ animationDelay: "300ms" }}
+          className="hero-enter flex flex-wrap items-center justify-center gap-4 sm:gap-6"
     >
       {features.map((item, index) => (
         <div
           key={index}
-          className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs backdrop-blur-md transition-all duration-300 hover:shadow-md hover:border-slate-300 hover:-translate-y-0.5 cursor-default"
+          className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/70 border border-slate-200/80 shadow-xs backdrop-blur-md transition-all duration-300 hover:shadow-md hover:border-slate-300 active:scale-[.97] hover:-translate-y-0.5 cursor-default"
         >
           {/* Rounded Square Icon Badge */}
           <div className={`p-2.5 rounded-xl flex items-center justify-center ${item.badgeBg}`}>
@@ -55,15 +53,15 @@ export default function FloatingBadges() {
 
           {/* Text Content */}
           <div className="text-left">
-            <h4 className="text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-tight">
+            <p className="text-xs sm:text-sm font-semibold text-slate-900 tracking-tight leading-tight">
               {item.title}
-            </h4>
-            <p className="text-[11px] sm:text-xs text-slate-500 font-normal leading-tight mt-0.5">
+            </p>
+            <p className="text-xs sm:text-xs text-slate-500 font-normal leading-tight mt-0.5">
               {item.subtitle}
             </p>
           </div>
         </div>
       ))}
-    </motion.div>
+    </div>
   );
 }

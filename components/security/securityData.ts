@@ -9,19 +9,19 @@ export const securityFeatures: SecurityFeature[] = [
   {
     id: "protected-records",
     title: "Protected Health Records",
-    description: "All medical histories and production data are stored with end-to-end encryption and role-based access for farm owners and veterinarians.",
+    description: "Planned access controls would let farm owners choose who can read an animal’s history.",
     icon: "shield"
   },
   {
     id: "implementation-support",
     title: "Implementation Support",
-    description: "Our specialists help you migrate legacy paper records into digital profiles, ensuring a smooth transition for your entire operation.",
+    description: "We plan to help keepers move paper notes into digital animal profiles.",
     icon: "support"
   },
   {
     id: "data-sovereignty",
     title: "Data Sovereignty",
-    description: "Maintain full control over your farm's information with secure cloud hosting and regional data residency that respects your privacy.",
+    description: "We plan to document how farm records are stored, shared and removed before record keeping launches.",
     icon: "globe"
   }
 ];

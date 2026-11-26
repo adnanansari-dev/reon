@@ -4,7 +4,7 @@ import { securityFeatures } from "./securityData";
 
 export default function Security() {
   return (
-    <section id="security" className="w-full py-24 px-6 lg:px-12 max-w-7xl mx-auto space-y-16">
+    <section id="security" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto space-y-8 sm:space-y-12 lg:space-y-16">
       {/* Keyframes for smooth infinite badge floating */}
       <style>{`
         @keyframes badgeFloat {
@@ -23,19 +23,19 @@ export default function Security() {
       {/* Header Section */}
       <div className="text-center flex flex-col items-center max-w-3xl mx-auto space-y-3">
         <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#2563EB] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-1 animate-badge-float">
-          Trust & Compliance
+          Privacy roadmap
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
           Secure data <span className="text-[#2563EB]">management.</span> <br className="hidden sm:inline" />
-          Rooted in reliability.
+          Designed around farm owners.
         </h2>
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed pt-1 max-w-2xl">
-          VetMate provides a stable, secure environment for managing livestock health records and veterinary workflows across any device.
+          These are our design goals for future farm record storage and sharing.
         </p>
       </div>
 
       {/* 3-Card Grid Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
         {securityFeatures.map((item) => (
           <div
             key={item.id}

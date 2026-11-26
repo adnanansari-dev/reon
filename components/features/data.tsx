@@ -1,7 +1,7 @@
 export const featureList = [
   {
     title: "Animal Health",
-    subtitle: "AI disease detection",
+    subtitle: "Planned: AI disease detection",
     badgeBg: "bg-rose-100/80 text-rose-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -11,7 +11,7 @@ export const featureList = [
   },
   {
     title: "Live Monitoring",
-    subtitle: "Real-time alerts",
+    subtitle: "Planned: Real-time alerts",
     badgeBg: "bg-blue-100/80 text-blue-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -21,7 +21,7 @@ export const featureList = [
   },
   {
     title: "Farm Dashboard",
-    subtitle: "Analytics & insights",
+    subtitle: "Planned: Analytics & insights",
     badgeBg: "bg-indigo-100/80 text-indigo-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -31,7 +31,7 @@ export const featureList = [
   },
   {
     title: "Clinical Tools",
-    subtitle: "Smart vet tools",
+    subtitle: "Planned: Smart vet tools",
     badgeBg: "bg-emerald-100/80 text-emerald-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -41,7 +41,7 @@ export const featureList = [
   },
   {
     title: "AI Diagnosis",
-    subtitle: "Instant health analysis",
+    subtitle: "Planned: Observation review",
     badgeBg: "bg-purple-100/80 text-purple-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -51,7 +51,7 @@ export const featureList = [
   },
   {
     title: "Vaccination",
-    subtitle: "Upcoming schedules",
+    subtitle: "Planned: Upcoming schedules",
     badgeBg: "bg-amber-100/80 text-amber-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -61,7 +61,7 @@ export const featureList = [
   },
   {
     title: "GPS Tracking",
-    subtitle: "Live location updates",
+    subtitle: "Planned: Live location updates",
     badgeBg: "bg-cyan-100/80 text-cyan-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -72,7 +72,7 @@ export const featureList = [
   },
   {
     title: "Smart Alerts",
-    subtitle: "Critical issue detection",
+    subtitle: "Planned: Critical issue detection",
     badgeBg: "bg-orange-100/80 text-orange-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -82,7 +82,7 @@ export const featureList = [
   },
   {
     title: "Image Scan",
-    subtitle: "Scan diseases instantly",
+    subtitle: "Planned: Photo observations",
     badgeBg: "bg-teal-100/80 text-teal-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -93,7 +93,7 @@ export const featureList = [
   },
   {
     title: "Performance",
-    subtitle: "Growth & productivity",
+    subtitle: "Planned: Growth & productivity",
     badgeBg: "bg-sky-100/80 text-sky-600",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -6,43 +6,43 @@ export const INSIGHTS_TABS: InsightTab[] = [
     label: "Computer Vision",
     badge: "CAM SCAN",
     title: "Gait & Body Condition Assessment",
-    description: "Detects lameness, lesion severity, and Body Condition Score (BCS) in real-time using standard mobile camera footage.",
+    description: "A proposed photo timeline would help keepers compare posture and gait across visits.",
     mediaType: "image",
-    mediaSrc: "/images/visual-scan.png", // Place file at: public/images/visual-scan.png
-    statLabel: "Gait Symmetry",
-    statValue: "72% (Mild Lameness)",
+
+    statLabel: "Development status",
+    statValue: "Planned",
   },
   {
     id: "acoustic",
     label: "Acoustic Audio",
     badge: "BARN MIC",
     title: "Respiratory Distress & Cough Detection",
-    description: "Monitors ambient audio 24/7 to log coughing spikes, wheezing patterns, and early Bovine Respiratory Disease indicators.",
+    description: "A proposed barn audio journal would keep recordings and observations together.",
     mediaType: "video",
-    mediaSrc: "/rec/acoustic-scan.mp4", // Place file at: public/rec/acoustic-scan.mp4
-    statLabel: "24h Cough Spikes",
-    statValue: "18 (High Risk)",
+
+    statLabel: "Development status",
+    statValue: "Planned",
   },
   {
     id: "passport",
     label: "QR Passport",
     badge: "INSTANT EHR",
     title: "Lifetime Medical History at a Glance",
-    description: "Scans animal ear-tags to load verified electronic health records, past vaccination boosters, and antibiotic history.",
+    description: "A planned lookup would link a tag to a shared animal history.",
     mediaType: "image",
-    mediaSrc: "/images/qr-passport.png", // Place file at: public/images/qr-passport.png
-    statLabel: "EHR Status",
-    statValue: "100% Verified",
+
+    statLabel: "Development status",
+    statValue: "Planned",
   },
   {
     id: "pharmacy",
     label: "Pharmacy Sync",
     badge: "LIVE INVENTORY",
     title: "Automated Local Medicine Matching",
-    description: "Cross-checks required prescriptions with nearest connected pharmacies via auto-synced Google Sheets & ERP databases.",
+    description: "Planned pharmacy lookups would help clinics check availability.",
     mediaType: "image",
-    mediaSrc: "/images/pharmacy-sync.png", // Place file at: public/images/pharmacy-sync.png
-    statLabel: "Nearest Stock",
-    statValue: "3.2 km • 42 Units",
+
+    statLabel: "Development status",
+    statValue: "Planned",
   },
 ];

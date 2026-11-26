@@ -8,26 +8,26 @@ export interface WorkStep {
 export const stepsData: WorkStep[] = [
   {
     step: "01",
-    title: "Connect Your Farm Data",
-    description: "Sync smart ear tags, thermal cameras, or import your animal logs into the dashboard in just a few clicks.",
-    image: "/image/step-setup.png"
+    title: "Record a Farm Observation",
+    description: "A keeper would add notes to an animal profile during farm rounds.",
+
   },
   {
     step: "02",
-    title: "AI Analyzes Health 24/7",
-    description: "Machine learning models process real-time telemetry, feeding behaviors, and movement patterns continuously.",
-    image: "/rec/step-ai.png"
+    title: "Review Changes",
+    description: "A timeline would bring recent observations together for review.",
+
   },
   {
     step: "03",
-    title: "Receive Instant Alerts",
-    description: "Get smart notifications on mobile or desktop whenever abnormal temperature or behavior is flagged.",
-    image: "/image/step-alert.png"
+    title: "Plan a Follow-Up",
+    description: "Reminders would help keepers follow up with their veterinarian.",
+
   },
   {
     step: "04",
-    title: "Treat & Optimize Yield",
-    description: "Apply suggested clinical treatments, log dosages, and review long-term farm analytics to maximize growth.",
-    image: "/rec/step-action.png"
+    title: "Keep Visit Notes",
+    description: "Shared notes would keep vet-directed care and follow-up dates together.",
+
   }
 ];

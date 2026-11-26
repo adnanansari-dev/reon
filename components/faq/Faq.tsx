@@ -11,7 +11,7 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="w-full py-24 px-6 lg:px-12 max-w-4xl mx-auto space-y-12">
+    <section id="faq" className="w-full py-12 sm:py-16 lg:py-24 px-4 sm:px-6 lg:px-12 max-w-4xl mx-auto space-y-12">
       {/* Badge float animation */}
       <style>{`
         @keyframes badgeFloat {
@@ -50,8 +50,10 @@ export default function Faq() {
               }`}
             >
               <button
+                aria-expanded={isOpen}
+                aria-controls={`answer-${item.id}`}
                 onClick={() => toggleFaq(item.id)}
-                className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
+                className="w-full flex items-center justify-between p-6 text-left "
               >
                 <span className="text-base sm:text-lg font-bold text-slate-900 pr-4">
                   {item.question}
@@ -69,11 +71,9 @@ export default function Faq() {
                 </span>
               </button>
 
-              {isOpen && (
-                <div className="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-blue-100/60 pt-4">
+              <div id={`answer-${item.id}`} hidden={!isOpen} className="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed border-t border-blue-100/60 pt-4">
                   {item.answer}
                 </div>
-              )}
             </div>
           );
         })}

@@ -18,11 +18,11 @@ export const vetBenefits: VetBenefit[] = [
     tag: "INSTANT ANIMAL QR SCAN",
     tagColor: "bg-blue-50 text-blue-700 border-blue-200",
     title: "1-Tap QR Health History",
-    shortDesc: "Scan any animal's unique QR code to immediately reveal lifetime medical history, AI-identified symptoms, and historical diagnostic reports.",
-    statValue: "1 Scan",
-    statLabel: "Instant access to complete AI health records & history",
+    shortDesc: "A planned QR lookup would open the animal record shared with a practitioner.",
+    statValue: "Planned",
+    statLabel: "Development status",
     popupDetails: {
-      overview: "Eliminate manual patient lookup. Point your camera at an animal's unique QR code to immediately load full AI visual scans, acoustic logs, and previous treatments.",
+      overview: "Use a shared animal identifier to find relevant visit notes.",
       highlights: [
         "Instant breakdown of AI-identified illness risk factors",
         "Chronological medical records and vaccination logs",
@@ -35,11 +35,11 @@ export const vetBenefits: VetBenefit[] = [
     tag: "VERIFIED VET NETWORK",
     tagColor: "bg-red-50 text-red-700 border-red-200",
     title: "Credentialed Onboarding & SOS",
-    shortDesc: "Strict license verification ensures only certified practitioners join. Receive priority real-time emergency SOS alerts from local farms.",
-    statValue: "100% Verified",
-    statLabel: "Strict license & credential verification required",
+    shortDesc: "Vet credential checks and local contact requests are planned.",
+    statValue: "Planned",
+    statLabel: "Development status",
     popupDetails: {
-      overview: "Maintain high clinical standards. Every veterinarian undergoes license verification before accepting appointments or receiving local high-priority emergency calls.",
+      overview: "The proposed workflow includes checking credentials before enabling clinical access.",
       highlights: [
         "Government/board license verification process",
         "Real-time emergency SOS push notifications with farm GPS coordinates",
@@ -52,11 +52,11 @@ export const vetBenefits: VetBenefit[] = [
     tag: "CLINICAL WORKFLOW",
     tagColor: "bg-purple-50 text-purple-700 border-purple-200",
     title: "Smart Bookings & Pre-Intake",
-    shortDesc: "Manage consult schedules effortlessly. Every appointment arrives pre-loaded with AI intake notes and video observations from the farmer.",
-    statValue: "< 3 Mins",
-    statLabel: "Average pre-consultation review time",
+    shortDesc: "Planned visit requests would include observations from the keeper.",
+    statValue: "Planned",
+    statLabel: "Development status",
     popupDetails: {
-      overview: "Review structured case notes before stepping onto the farm or joining a video call. Livestock Keepers' pre-scanned media is automatically converted into clinical summaries.",
+      overview: "Review a keeper’s notes and attachments when preparing for a visit.",
       highlights: [
         "Automated calendar syncing for field and tele-health visits",
         "Pre-analyzed video clips highlighting movement or skin issues",
@@ -69,11 +69,11 @@ export const vetBenefits: VetBenefit[] = [
     tag: "STOCK & PHARMACY LINK",
     tagColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
     title: "Medicine Stock & Pharmacy Network",
-    shortDesc: "Monitor clinic inventory, dispatch digital prescriptions directly to nearby pharmacies, and track real-time medicine delivery alerts.",
-    statValue: "Local Sync",
-    statLabel: "Direct connection with nearest accredited pharmacies",
+    shortDesc: "Planned stock tools would help clinics check medicine availability.",
+    statValue: "Planned",
+    statLabel: "Development status",
     popupDetails: {
-      overview: "Keep your clinic supplied and streamline prescriptions. Locate nearest pharmacies with required inventory and track delivery statuses directly to the farm.",
+      overview: "The proposed workflow would let clinics check supplies and track requests.",
       highlights: [
         "Real-time clinic medicine inventory and low-stock alerts",
         "1-tap digital e-prescription dispatch to local pharmacies",

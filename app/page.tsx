@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { currentUser, destination } from "@/lib/auth/session";
+import { redirect } from "next/navigation";
 import localFont from "next/font/local";
 import LandingMotion from "@/components/LandingMotion";
 import "./landing.css";
@@ -29,7 +31,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description },
 };
 
-export default function Home() {
+export default async function Home() {
+  const user = await currentUser();
+  if (user) redirect(destination(user));
   return (
     <main className={`${jakarta.className} vetmate-landing min-h-[200vh] bg-slate-50 relative selection:bg-blue-500 selection:text-white overflow-x-clip`}>
       <LandingMotion />

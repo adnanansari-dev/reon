@@ -1,45 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useFormStatus } from "react-dom";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { signIn } from "next-auth/react";
+import { motion, useReducedMotion } from "framer-motion";
+import { continueWithGoogle } from "@/app/auth/actions";
+import GoogleIdentityButton from "./GoogleIdentityButton";
 
-export default function AuthCard() {
-  const router = useRouter();
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [password, setPassword] = useState("");
-
-  const mode = isSignUp ? "signup" : "login";
-
-  const content = {
-    title: { login: "Welcome back", signup: "Create your account" },
-    subtitle: {
-      login: "Enter your details to access your dashboard",
-      signup: "Start managing your operations intelligently"
-    },
-    button: { login: "Sign In", signup: "Create Account" },
-    toggle: {
-      login: { text: "Don't have an account yet?", link: "Sign Up" },
-      signup: { text: "Already have an account?", link: "Sign In" }
-    }
-  };
-
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (email) params.set("email", email);
-    if (name) params.set("name", name);
-
-    router.push(`/onboarding?${params.toString()}`);
-  };
-
+export default function AuthCard({ failed }: { failed: boolean }) {
+  const reducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-100 p-8 sm:p-10 relative z-10 space-y-8 transform-gpu"
@@ -75,14 +46,23 @@ export default function AuthCard() {
           </div>
           <span className="text-2xl font-extrabold text-[#0F172A] tracking-tight">VetMate</span>
         </Link>
-        <h1 className="text-xl font-bold text-slate-900 pt-2">{content.title[mode]}</h1>
-        <p className="text-sm text-slate-500">{content.subtitle[mode]}</p>
+        <h1 className="text-xl font-bold text-slate-900 pt-2">Welcome back</h1>
+        <p className="text-sm text-slate-500">Sign in to your VetMate account.</p>
       </div>
 
-      {/* Google Button - Auth.js v5 style */}
+      {failed && <p role="alert" className="text-sm text-red-700">Google sign-in could not finish. Please try again once setup is complete.</p>}
+      <GoogleIdentityButton />
+      <form action={continueWithGoogle}><GoogleButton /></form>
+      <p className="text-center text-sm text-slate-500">Email and password sign-in is coming in the next step.</p>
+    </motion.div>
+  );
+}
+
+function GoogleButton() {
+  const { pending } = useFormStatus();
+  return (
       <button
-        type="button"
-        onClick={() => signIn("google", { redirectTo: "/onboarding" })}
+        type="submit" disabled={pending} aria-busy={pending}
         className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all shadow-sm hover:shadow cursor-pointer"
       >
         <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -91,85 +71,7 @@ export default function AuthCard() {
           <path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.49-.38-2.25s.13-1.53.38-2.25V6.6H1.2C.43 8.15 0 9.89 0 12s.43 3.85 1.2 5.4l4.08-3.15z"/>
           <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.3 0 3.21 2.65 1.2 6.6l4.08 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/>
         </svg>
-        <span>Continue with Google</span>
+        <span>{pending ? "Connecting…" : "Use Google redirect instead"}</span>
       </button>
-
-      <div className="flex items-center gap-4">
-        <div className="flex-1 h-px bg-slate-100" />
-        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Or</span>
-        <div className="flex-1 h-px bg-slate-100" />
-      </div>
-
-      {/* Animated Form Container */}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.form
-          key={mode}
-          onSubmit={handleEmailSubmit}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.2, ease: "easeInOut" }}
-          className="space-y-4"
-        >
-          {isSignUp && (
-            <div className="space-y-1.5 text-left">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Full Name</label>
-              <input
-                type="text"
-                required
-                placeholder="xyz"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 text-slate-900 text-sm transition-colors bg-slate-50/50"
-              />
-            </div>
-          )}
-
-          <div className="space-y-1.5 text-left">
-            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Email</label>
-            <input
-              type="email"
-              required
-              placeholder="name@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 text-slate-900 text-sm transition-colors bg-slate-50/50"
-            />
-          </div>
-
-          <div className="space-y-1.5 text-left">
-            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">Password</label>
-            <input
-              type="password"
-              required
-              placeholder="••••••••"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 text-slate-900 text-sm transition-colors bg-slate-50/50"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer"
-          >
-            {content.button[mode]}
-          </button>
-        </motion.form>
-      </AnimatePresence>
-
-      {/* Toggle Mode */}
-      <div className="text-center text-sm text-slate-500">
-        {content.toggle[mode].text}{" "}
-        <button
-          type="button"
-          onClick={() => setIsSignUp(!isSignUp)}
-          className="font-bold text-[#2563EB] hover:underline focus:outline-none cursor-pointer"
-        >
-          {content.toggle[mode].link}
-        </button>
-      </div>
-
-    </motion.div>
   );
 }

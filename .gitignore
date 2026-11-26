@@ -32,8 +32,7 @@ yarn-error.log*
 
 # env files (STRICTLY IGNORED)
 .env
-.env*.local
-.env.local
+.env.*
 
 # vercel
 .vercel

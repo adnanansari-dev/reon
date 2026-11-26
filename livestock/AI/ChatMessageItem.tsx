@@ -1,21 +1,30 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { Stethoscope, MapPin, ArrowRight, Pencil, Copy, Check } from "lucide-react";
+import { User, Bot, Volume2, Edit2, Check, X, Phone, MapPin, Star, ExternalLink } from "lucide-react";
 
 export interface Vet {
   id: string;
   name: string;
-  distance: string;
   clinic: string;
+  phone: string;
+  rating: number;
+  distance: string;
+}
+
+export interface MessageAction {
+  type: "NAVIGATE";
+  label?: string;
+  target: string;
 }
 
 export interface Message {
   id: string;
-  sender: "ai" | "user";
+  sender: "user" | "ai";
   text: string;
+  speech?: string;
   timestamp: string;
+  action?: MessageAction | null;
   vets?: Vet[];
 }
 
@@ -28,145 +37,148 @@ interface ChatMessageItemProps {
   message: Message;
   user?: UserProfile;
   onEditMessage?: (id: string, newText: string) => void;
+  onSpeak?: (text: string) => void;
 }
 
-export default function ChatMessageItem({ message, user, onEditMessage }: ChatMessageItemProps) {
-  const isAi = message.sender === "ai";
+export default function ChatMessageItem({
+  message,
+  user,
+  onEditMessage,
+  onSpeak,
+}: ChatMessageItemProps) {
+  const isUser = message.sender === "user";
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(message.text);
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(message.text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const handleSaveEdit = () => {
     if (onEditMessage && editText.trim()) {
       onEditMessage(message.id, editText);
+      setIsEditing(false);
     }
-    setIsEditing(false);
   };
 
   return (
-    <div className={`flex gap-3 items-end group ${isAi ? "justify-start" : "justify-end"}`}>
-      {isAi && (
-        <div className="h-8 w-8 rounded-full overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700 shadow-sm self-start">
-          <Image
-            src="/images/vetmate-icon.jpg"
-            alt="VetMate AI"
-            width={32}
-            height={32}
-            className="h-full w-full object-cover"
-          />
+    <div className={`flex gap-3 ${isUser ? "justify-end" : "justify-start"} my-2`}>
+      {/* AI Avatar */}
+      {!isUser && (
+        <div className="h-8 w-8 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold text-xs shadow-sm">
+          <Bot className="h-4 w-4" />
         </div>
       )}
 
-      {/* AI Message */}
-      {isAi ? (
-        <div className="max-w-2xl rounded-2xl px-4 py-3 text-sm shadow-sm bg-white/80 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 rounded-tl-none border border-slate-200/60 dark:border-slate-700/60">
-          <div className="whitespace-pre-wrap leading-relaxed">{message.text}</div>
-
-          {message.vets && (
-            <div className="mt-3 pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
-              <div className="flex items-center gap-1.5 mb-2 text-xs font-bold text-slate-900 dark:text-white">
-                <Stethoscope className="h-4 w-4 text-blue-600" />
-                Registered Veterinarians Nearby
-              </div>
-
-              {message.vets.length === 0 ? (
-                <div className="p-2.5 bg-slate-50 dark:bg-slate-900/60 rounded-xl text-xs text-slate-500 border border-slate-200/60 dark:border-slate-800">
-                  No registered veterinarians connected in your area yet. Once vets join the portal, emergency requests will route directly to them.
-                </div>
-              ) : (
-                message.vets.map((vet) => (
-                  <div key={vet.id} className="flex items-center justify-between py-2 border-b border-slate-100 dark:border-slate-800 last:border-0">
-                    <div>
-                      <p className="text-sm font-semibold">{vet.name}</p>
-                      <p className="text-xs text-slate-500 flex items-center gap-1">
-                        <MapPin className="h-3 w-3" /> {vet.distance} ({vet.clinic})
-                      </p>
-                    </div>
-                    <button className="flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400">
-                      Connect <ArrowRight className="h-3 w-3" />
-                    </button>
-                  </div>
-                ))
-              )}
-            </div>
-          )}
-
-          <span className="block text-[10px] mt-1.5 text-right text-slate-400">
-            {message.timestamp}
+      {/* Message Content Bubble */}
+      <div className={`max-w-[80%] rounded-2xl p-4 shadow-sm ${
+        isUser 
+          ? "bg-blue-600 text-white rounded-tr-none" 
+          : "bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none"
+      }`}>
+        <div className="flex items-center justify-between gap-4 mb-1 border-b border-slate-100 dark:border-slate-800/60 pb-1">
+          <span className="text-[11px] font-semibold opacity-75">
+            {isUser ? user?.name || "You" : "VetMate.AI"}
           </span>
+          <span className="text-[10px] opacity-60">{message.timestamp}</span>
         </div>
-      ) : (
-        /* User Message */
-        <div className="flex items-center gap-2 relative">
-          {/* Hover Menu: Timestamp, Copy, Pencil Edit */}
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-500 dark:text-slate-400 shadow-sm">
-            <span>{message.timestamp}</span>
-            <button
-              onClick={handleCopy}
-              title="Copy message"
-              className="p-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              {copied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-            </button>
-            <button
-              onClick={() => setIsEditing(true)}
-              title="Edit prompt"
-              className="p-1 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              <Pencil className="h-3 w-3" />
-            </button>
-          </div>
 
-          {/* User Bubble */}
-          {isEditing ? (
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                value={editText}
-                onChange={(e) => setEditText(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && handleSaveEdit()}
-                className="bg-white dark:bg-slate-800 border border-blue-500 rounded-full px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none"
-                autoFocus
-              />
-              <button
-                onClick={handleSaveEdit}
-                className="text-xs font-semibold text-blue-600 hover:underline px-2"
-              >
-                Save
-              </button>
-              <button
-                onClick={() => setIsEditing(false)}
-                className="text-xs text-slate-400 hover:underline"
-              >
-                Cancel
-              </button>
-            </div>
-          ) : (
-            <div className="bg-[#1e40af] text-white rounded-full px-5 py-2.5 text-sm font-medium shadow-sm">
-              {message.text}
-            </div>
-          )}
-        </div>
-      )}
-
-      {!isAi && (
-        <div className="h-8 w-8 rounded-full overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700 shadow-sm self-end bg-slate-900 text-white flex items-center justify-center font-bold text-xs">
-          {user?.image ? (
-            <Image
-              src={user.image}
-              alt={user.name || "User"}
-              width={32}
-              height={32}
-              className="h-full w-full object-cover"
+        {isEditing ? (
+          <div className="space-y-2 mt-2">
+            <textarea
+              value={editText}
+              onChange={(e) => setEditText(e.target.value)}
+              className="w-full text-sm bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white p-2 rounded-lg border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              rows={2}
             />
+            <div className="flex justify-end gap-1">
+              <button 
+                onClick={() => setIsEditing(false)} 
+                className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <button 
+                onClick={handleSaveEdit} 
+                className="p-1 rounded text-blue-600 hover:text-blue-700"
+              >
+                <Check className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="text-sm whitespace-pre-wrap leading-relaxed">
+            {message.text}
+          </div>
+        )}
+
+        {/* Action Button Navigation Trigger */}
+        {message.action && message.action.type === "NAVIGATE" && (
+          <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <a
+              href={message.action.target}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-300 text-xs font-medium rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors"
+            >
+              <span>{message.action.label || "View Page"}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        )}
+
+        {/* Vet Recommendations Cards */}
+        {message.vets && message.vets.length > 0 && (
+          <div className="mt-3 space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <p className="text-xs font-semibold text-slate-500">Nearby Recommended Veterinarians:</p>
+            {message.vets.map((vet) => (
+              <div key={vet.id} className="p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200/60 dark:border-slate-700/60 text-xs space-y-1">
+                <div className="flex justify-between items-start font-semibold text-slate-800 dark:text-slate-200">
+                  <span>{vet.name}</span>
+                  <span className="flex items-center gap-0.5 text-amber-500">
+                    <Star className="h-3 w-3 fill-amber-500" /> {vet.rating}
+                  </span>
+                </div>
+                <p className="text-slate-500">{vet.clinic}</p>
+                <div className="flex justify-between items-center pt-1 text-[11px] text-slate-500">
+                  <span className="flex items-center gap-1">
+                    <MapPin className="h-3 w-3" /> {vet.distance}
+                  </span>
+                  <a href={`tel:${vet.phone}`} className="flex items-center gap-1 text-blue-600 font-semibold hover:underline">
+                    <Phone className="h-3 w-3" /> {vet.phone}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Action Toolbar */}
+        {!isEditing && (
+          <div className="flex items-center justify-end gap-2 mt-2 pt-1 opacity-70 hover:opacity-100 transition-opacity">
+            {onSpeak && message.speech && (
+              <button
+                onClick={() => onSpeak(message.speech || message.text)}
+                title="Listen to message"
+                className="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors"
+              >
+                <Volume2 className="h-3.5 w-3.5" />
+              </button>
+            )}
+            {isUser && onEditMessage && (
+              <button
+                onClick={() => setIsEditing(true)}
+                title="Edit message"
+                className="p-1 hover:bg-black/5 dark:hover:bg-white/10 rounded transition-colors"
+              >
+                <Edit2 className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* User Avatar */}
+      {isUser && (
+        <div className="h-8 w-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 font-bold text-xs shadow-sm">
+          {user?.image ? (
+            <img src={user.image} alt={user.name || "User"} className="h-8 w-8 rounded-full object-cover" />
           ) : (
-            user?.name?.charAt(0).toUpperCase() || "U"
+            <User className="h-4 w-4" />
           )}
         </div>
       )}

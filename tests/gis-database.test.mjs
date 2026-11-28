@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
 import { createSql } from "./helpers/gis-postgres.mjs";
+import { ssrDatabaseTests } from "./helpers/ssr-database.mjs";
 
 // Real PostgreSQL only; setup: tests/sql/setup-gis-test.sql. No .env files read.
 const connection = process.env.VETMATE_TEST_DATABASE_URL;
@@ -163,4 +164,5 @@ test("PostgreSQL GIS legacy/RPC compatibility, quotas and replay", {
     await sql(`update public.vetmate_google_challenges set expires_at=clock_timestamp()-interval '1 second' where nonce_hash='${nonce}';`);
     assert.equal(await service(consume()), "f");
   });
+  await ssrDatabaseTests(t, sql, migration);
 });

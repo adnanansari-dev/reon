@@ -1,29 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { execFile } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
+import { createSql } from "./helpers/gis-postgres.mjs";
 
 // Real PostgreSQL only; setup: tests/sql/setup-gis-test.sql. No .env files read.
 const connection = process.env.VETMATE_TEST_DATABASE_URL;
-function sql(query) {
-  return new Promise((resolve, reject) => {
-    const env = { ...process.env, PGDATABASE: connection };
-    for (const key of ["PGHOSTADDR", "PGSERVICE", "PGSERVICEFILE", "PGOPTIONS"]) delete env[key];
-    const child = execFile("psql", ["-X", "-qAt", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=sqlstate"], {
-      env, timeout: 20_000,
-    }, (error, stdout, stderr) => {
-      if (error) {
-        // Never expose credentials, SQL contents or raw database errors.
-        const failure = new Error("Local PostgreSQL verification failed; check test database setup.");
-        failure.pgCode = stderr?.match(/(?:ERROR|FATAL):\s+([A-Z0-9]{5})\b/)?.[1];
-        reject(failure);
-      } else resolve(stdout.trim());
-    });
-    child.stdin.on("error", () => { /* execFile reports missing psql. */ });
-    child.stdin.end(query);
-  });
-}
+let sql;
 const token = () => randomBytes(32).toString("hex");
 const migration = n => readFileSync(new URL(`../supabase/migrations/${n}`, import.meta.url), "utf8");
 const rpc = (nonce = token(), csrf = token()) =>
@@ -61,12 +44,7 @@ async function seed(amount) {
 test("PostgreSQL GIS legacy/RPC compatibility, quotas and replay", {
   skip: !connection && "requires local PostgreSQL, psql and VETMATE_TEST_DATABASE_URL", timeout: 180_000,
 }, async t => {
-  const target = new URL(connection);
-  assert.ok(["postgres:", "postgresql:"].includes(target.protocol));
-  assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(target.hostname), "local database only");
-  assert.equal(target.pathname, "/vetmate_day022_test", "dedicated disposable database only");
-  assert.equal(target.search, "", "no libpq destination override parameters");
-  assert.equal(target.hash, "");
+  sql = createSql(connection);
   assert.equal(await sql(`select (select count(*) from pg_class where relnamespace='public'::regnamespace)
     + (select count(*) from pg_proc where pronamespace='public'::regnamespace);`), "0", "test database must be empty");
   t.after(async () => {

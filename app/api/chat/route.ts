@@ -1,3 +1,4 @@
+import { boundedJson, BodyLimitError } from "@/lib/auth/request-body";
 import { NextResponse } from "next/server";
 
 import { currentUser } from "@/lib/auth/session";
@@ -82,7 +83,8 @@ export async function POST(req: Request) {
     if (!user.completed_at || user.requested_role !== "livestock_keeper") {
       return NextResponse.json({ error: "Access denied." }, { status: 403 });
     }
-    const { prompt } = (await req.json().catch(() => null)) ?? {};
+    const body = await boundedJson(req, 24_576);
+    const prompt = body && typeof body === "object" && "prompt" in body ? body.prompt : undefined;
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 4000) {
       return NextResponse.json({ error: "Enter a question of up to 4,000 characters." }, { status: 400 });
     }
@@ -128,7 +130,8 @@ export async function POST(req: Request) {
         ? { type: "NAVIGATE", target: action.target, label: typeof action.label === "string" ? action.label : "Open page" }
         : null,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof BodyLimitError) return NextResponse.json({ error: "Request too large." }, { status: 413 });
     return NextResponse.json({ error: "Chat is temporarily unavailable." }, { status: 503 });
   }
 }

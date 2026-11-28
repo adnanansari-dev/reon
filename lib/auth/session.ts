@@ -1,20 +1,21 @@
 import "server-only";
-import { createHash, randomBytes } from "node:crypto";
+import { verifiedSessionId } from "./ssr-policy";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { sessionDatabase } from "./supabase";
+import { providerClient, sessionDatabase } from "./supabase";
 import { appOrigin } from "./redirects";
 
-const cookieName = "vetmate-session";
-// Cookies are shared across ports on localhost. Keep concurrent sign-ins apart.
-export const verifierCookie = (origin: string) =>
-  "vetmate-google-proof-" + (new URL(origin).port || "production");
-export const cookieOptions = () => ({
-  httpOnly: true, secure: appOrigin().startsWith("https:"), sameSite: "lax" as const, path: "/",
-});
-const digest = (token: string) => createHash("sha256").update(token).digest("hex");
-
+export const cookieOptions = () => ({ httpOnly: true, secure: appOrigin().startsWith("https:"), sameSite: "lax" as const, path: "/" });
+export async function verifiedIdentity(writable = true) {
+  const client = await providerClient(writable);
+  const { data: stored } = await client.auth.getSession();
+  const token = stored.session?.access_token;
+  if (!token) return null;
+  const { data, error } = await client.auth.getUser(token);
+  if (error || !data.user?.email_confirmed_at) return null;
+  return { client, user: data.user, sessionId: verifiedSessionId(token) };
+}
 interface Viewer {
   user_id: string;
   email: string;
@@ -26,9 +27,9 @@ interface Viewer {
 }
 
 export const currentUser = cache(async (): Promise<Viewer | null> => {
-  const token = (await cookies()).get(cookieName)?.value;
-  if (!token || !/^[a-f0-9]{64}$/.test(token)) return null;
-  const { data, error } = await sessionDatabase().rpc("vetmate_current_user", { p_hash: digest(token) }).maybeSingle<Viewer>();
+  const identity = await verifiedIdentity(false);
+  if (!identity) return null;
+  const { data, error } = await sessionDatabase().rpc("vetmate_authorize_ssr", { p_user: identity.user.id, p_session: identity.sessionId }).maybeSingle<Viewer>();
   if (error) throw new Error("Account service unavailable.");
   return data;
 });
@@ -48,24 +49,30 @@ export async function requirePage(path: string) {
 
 export async function establishSession(userId: string, name: string, providerSessionId: string) {
   const db = sessionDatabase();
-  const profile = await db.from("vetmate_profiles").upsert({
-    user_id: userId, full_name: name.slice(0, 120),
-  }, { onConflict: "user_id", ignoreDuplicates: true });
+  const profile = await db.from("vetmate_profiles").upsert({ user_id: userId, full_name: name.slice(0,120) }, { onConflict: "user_id", ignoreDuplicates: true });
   if (profile.error) throw new Error("Profile unavailable.");
-  const token = randomBytes(32).toString("hex");
-  const session = await db.from("vetmate_sessions").insert({
-    token_hash: digest(token), user_id: userId, provider_session_id: providerSessionId,
-  });
-  if (session.error) throw new Error("Session unavailable.");
-  (await cookies()).set(cookieName, token, { ...cookieOptions(), maxAge: 90 * 86400 });
+  const { data, error } = await db.rpc("vetmate_register_ssr", { p_user: userId, p_session: providerSessionId });
+  if (error || data !== true) throw new Error("Session unavailable.");
+  (await cookies()).delete("vetmate-session");
 }
-
-export async function endSession() {
-  const jar = await cookies();
-  const token = jar.get(cookieName)?.value;
-  if (token) {
-    const { error } = await sessionDatabase().from("vetmate_sessions").delete().eq("token_hash", digest(token));
+export async function endSession(global = false) {
+  const identity = await verifiedIdentity();
+  const client = identity?.client ?? await providerClient();
+  if (identity) {
+    const { error } = await sessionDatabase().rpc("vetmate_revoke_ssr", { p_user: identity.user.id, p_session: identity.sessionId, p_global: global });
     if (error) throw new Error("Could not sign out. Please retry.");
   }
-  jar.delete(cookieName);
+  // Call the provider endpoint directly: SDK local signOut clears credentials
+  // before its network call, making a retry impossible after a transient error.
+  const { data: stored } = await client.auth.getSession();
+  const token = stored.session?.access_token;
+  if (token && !identity) return "verification-pending" as const;
+  if (token) {
+    const { error } = await client.auth.admin.signOut(token, global ? "global" : "local");
+    if (error && error.code !== "session_not_found" && error.code !== "user_not_found") return "provider-pending" as const;
+  }
+
+  const jar = await cookies();
+  for (const item of jar.getAll()) if (item.name.startsWith("vetmate-auth") || item.name === "vetmate-session") jar.set(item.name, "", { ...cookieOptions(), maxAge: 0 });
+  return "complete" as const;
 }

@@ -1,8 +1,8 @@
-import { cookies } from "next/headers";
+import { verifiedSessionId } from "@/lib/auth/ssr-policy";
 import { NextResponse } from "next/server";
 import { providerClient } from "@/lib/auth/supabase";
 import { appOrigin } from "@/lib/auth/redirects";
-import { establishSession, verifierCookie } from "@/lib/auth/session";
+import { establishSession } from "@/lib/auth/session";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -13,15 +13,11 @@ export async function GET(request: Request) {
       status: 400, headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
     });
   }
-  const jar = await cookies();
-  const proofCookie = verifierCookie(url.origin);
-  const verifier = jar.get(proofCookie)?.value;
-  jar.delete(proofCookie);
   const code = url.searchParams.get("code");
   let path = "/auth?error=google";
-  if (code && verifier) {
+  if (code) {
     try {
-      const client = providerClient(new Map([["vetmate-code-verifier", verifier]]));
+      const client = await providerClient();
       const exchange = await client.auth.exchangeCodeForSession(code);
       const session = exchange.data.session;
       if (exchange.error || !session) throw new Error("Exchange failed.");
@@ -30,8 +26,7 @@ export async function GET(request: Request) {
         throw new Error("Unverified Google identity.");
       }
       // Read the session id only after Supabase has verified this exact token.
-      const claims = JSON.parse(Buffer.from(session.access_token.split(".")[1], "base64url").toString());
-      await establishSession(data.user.id, String(data.user.user_metadata.full_name ?? ""), claims.session_id);
+      await establishSession(data.user.id, String(data.user.user_metadata.full_name ?? ""), verifiedSessionId(session.access_token));
       path = "/auth";
     } catch {
       // Provider responses, codes and session credentials must stay out of logs.

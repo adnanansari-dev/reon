@@ -32,7 +32,7 @@ export default function GoogleIdentityButton() {
       window.google.accounts.id.initialize({
         client_id: clientId, nonce, use_fedcm_for_prompt: true,
         callback: async ({ credential }) => {
-          if (!credential) { setMessage("Google did not return a credential. Try again or use the other sign-in method."); return; }
+          if (!credential) { setMessage("Google did not return a credential. Try again."); return; }
           setBusy(true);
           setMessage("");
           try {
@@ -44,7 +44,7 @@ export default function GoogleIdentityButton() {
             if (!result.ok) throw new Error("Sign-in failed.");
             window.location.assign("/auth");
           } catch {
-            setMessage("Google sign-in could not finish. Please retry or use the other sign-in method.");
+            setMessage("Google sign-in could not finish. Please retry.");
             setBusy(false);
             setAttempt(value => value + 1);
           }
@@ -56,7 +56,7 @@ export default function GoogleIdentityButton() {
       });
       setMessage("");
     } catch {
-      setMessage("Google sign-in is unavailable. Use the other sign-in method below.");
+      setMessage("Google sign-in is unavailable. Please try again.");
     }
   }, []);
 
@@ -69,10 +69,10 @@ export default function GoogleIdentityButton() {
 
   return (
     <div className="space-y-3">
-      <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setMessage("Google sign-in is unavailable. Use the other sign-in method below.")} />
+      <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setMessage("Google sign-in is unavailable. Please try again.")} />
       <div ref={mount} className={`flex min-h-11 w-full justify-center ${busy ? "pointer-events-none opacity-60" : ""}`} aria-label="Continue with Google" />
       {busy && <p role="status" className="text-center text-sm text-slate-600">Signing you in…</p>}
-      {message && <p role="alert" className="text-sm text-red-700">{message}</p>}
+      {message && <div><p role="alert" className="text-sm text-red-700">{message}</p><button type="button" className="min-h-11 underline focus-visible:outline-2" onClick={() => { if (window.google) { setReady(true); setAttempt(value => value + 1); } else window.location.reload(); }}>Retry Google sign-in</button></div>}
     </div>
   );
 }

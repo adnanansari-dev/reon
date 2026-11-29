@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { currentUser, destination } from "@/lib/auth/session";
+import { authenticationOrigin } from "@/lib/auth/deployment";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import localFont from "next/font/local";
 import LandingMotion from "@/components/LandingMotion";
@@ -32,8 +34,12 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const user = await currentUser();
-  if (user) redirect(destination(user));
+  // Keep this request-dependent even when disabled auth skips cookies().
+  await connection();
+  if (authenticationOrigin() !== null) {
+    const user = await currentUser();
+    if (user) redirect(destination(user));
+  }
   return (
     <main className={`${jakarta.className} vetmate-landing min-h-[200vh] bg-slate-50 relative selection:bg-blue-500 selection:text-white overflow-x-clip`}>
       <LandingMotion />

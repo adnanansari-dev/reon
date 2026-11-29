@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createRequire } from "node:module";
 import { loadTypeScript } from "./helpers/load-typescript.mjs";
-import * as redirects from "../lib/auth/redirects.ts";
+import * as deployment from "./helpers/auth-deployment.mjs";
 import * as policy from "../lib/auth/ssr-policy.ts";
 const { NextRequest, NextResponse } = createRequire(import.meta.url)("next/server");
 
@@ -12,7 +12,7 @@ test("proxy propagates refresh chunks into request and response, removes stale c
   process.env.VERCEL_ENV = "production";
   let providerCalls = 0;
   const { proxy } = loadTypeScript("../../proxy.ts", {
-    "next/server": { NextResponse }, "@/lib/auth/redirects": redirects,
+    "next/server": { NextResponse }, "@/lib/auth/deployment": deployment,
     "@/lib/auth/ssr-policy": policy,
     "@supabase/ssr": { createServerClient: (_url,_key,options) => ({ auth: { getUser: async () => {
       providerCalls++;
@@ -39,7 +39,7 @@ test("proxy propagates refresh chunks into request and response, removes stale c
 
 test("unsafe API mutation origins are denied before any provider or paid service call", async () => {
   const { proxy } = loadTypeScript("../../proxy.ts", {
-    "next/server": { NextResponse }, "@/lib/auth/redirects": redirects,
+    "next/server": { NextResponse }, "@/lib/auth/deployment": deployment,
     "@/lib/auth/ssr-policy": policy,
     "@supabase/ssr": { createServerClient: () => { throw new Error("must not run"); } },
   });

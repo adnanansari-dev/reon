@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createRequire } from "node:module";
-import * as redirects from "../lib/auth/redirects.ts";
+import * as deployment from "./helpers/auth-deployment.mjs";
 import { loadTypeScript } from "./helpers/load-typescript.mjs";
 
 const { NextRequest, NextResponse } = createRequire(import.meta.url)("next/server");
 const { proxy } = loadTypeScript("../../proxy.ts", {
-  "next/server": { NextResponse }, "@/lib/auth/redirects": redirects, "@/lib/auth/ssr-policy": { ssrOptions: () => ({}) }, "@supabase/ssr": { createServerClient: () => { throw new Error("unexpected provider call"); } },
+  "next/server": { NextResponse }, "@/lib/auth/deployment": deployment, "@/lib/auth/ssr-policy": { ssrOptions: () => ({}) }, "@supabase/ssr": { createServerClient: () => { throw new Error("unexpected provider call"); } },
 });
 
 test("anonymous protected routes use a trusted absolute auth redirect in each environment", async () => {

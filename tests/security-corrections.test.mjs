@@ -4,7 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 import { createRequire } from "node:module";
 import { boundedJson, BodyLimitError } from "../lib/auth/request-body.ts";
 import { loadTypeScript } from "./helpers/load-typescript.mjs";
-import * as redirects from "../lib/auth/redirects.ts";
+import * as deployment from "./helpers/auth-deployment.mjs";
 import * as policy from "../lib/auth/ssr-policy.ts";
 const { NextRequest, NextResponse } = createRequire(import.meta.url)("next/server");
 
@@ -36,7 +36,7 @@ test("actual SSR SDK refreshes expired homepage credentials and persists rotated
   const session={ access_token:jwt(1),refresh_token:"old-synthetic",expires_at:1,token_type:"bearer",user };
   let refreshes=0;
   const { proxy }=loadTypeScript("../../proxy.ts",{
-    "next/server":{NextResponse},"@/lib/auth/redirects":redirects,"@/lib/auth/ssr-policy":policy,
+    "next/server":{NextResponse},"@/lib/auth/deployment":deployment,"@/lib/auth/ssr-policy":policy,
     "@supabase/ssr": {createServerClient: (_url,_key,options)=>createServerClient("https://synthetic.supabase.co","synthetic",{...options,global:{fetch:async url=>{
       const refresh=String(url).includes("/token"); if(refresh)refreshes++;
       return new Response(JSON.stringify(refresh?{access_token:nextToken,refresh_token:"rotated-synthetic",expires_in:3600,token_type:"bearer",user}:user),{headers:{"content-type":"application/json"}});

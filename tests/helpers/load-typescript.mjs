@@ -4,10 +4,10 @@ import ts from "typescript";
 
 // Exercise the actual server modules without adding a test runner dependency or
 // loading Next's request context. Dependencies are supplied explicitly per test.
-export function loadTypeScript(relativePath, dependencies) {
+export function loadTypeScript(relativePath, dependencies, globals = {}) {
   const file = new URL(relativePath, import.meta.url);
   const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
     fileName: file.pathname,
   });
   const exports = {};
@@ -19,6 +19,7 @@ export function loadTypeScript(relativePath, dependencies) {
     },
     URL,
     process,
+    ...globals,
   }, { filename: file.pathname });
   return exports;
 }
